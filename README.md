@@ -1,102 +1,167 @@
-# Employee Management Queries with SQL Self Join
+# 🚗 SQL Vehicle Database Solutions
 
-<p align="center">
-  Practical SQL exercises for mastering <b>Self Joins</b>, Manager Relationships, and Conditional Logic.
-</p>
+A collection of SQL Server solutions covering a wide range of database concepts using a Vehicle Database.
 
----
-
-## Overview
-
-This repository contains a set of SQL practice problems focused on handling **employee-manager relationships** using **Self Join**.
-
-The goal is to understand how relational databases model hierarchical structures and how to query them efficiently.
+This repository contains **54 SQL problems and solutions** designed to strengthen SQL querying skills through practical exercises involving vehicles, manufacturers, fuel types, employees, and more.
 
 ---
 
-## Problems Solved
+## 📚 Topics Covered
 
-### 1. Employees with their Managers
+### 🔹 Basic Queries
+- SELECT statements
+- Filtering with WHERE
+- BETWEEN
+- IN
+- LIKE
+- DISTINCT
 
-Retrieve all employees who have assigned managers.
+### 🔹 Joins
+- INNER JOIN
+- LEFT JOIN
+- Self JOIN
+- Multi-table relationships
 
-✔ Uses `INNER JOIN`
-✔ Shows employee details with manager names
+### 🔹 Aggregation
+- COUNT()
+- SUM()
+- AVG()
+- MIN()
+- MAX()
+
+### 🔹 Grouping & Filtering
+- GROUP BY
+- HAVING
+- Aggregate analysis
+
+### 🔹 Subqueries
+- Scalar subqueries
+- Derived tables
+- Nested queries
+
+### 🔹 SQL Views
+- Creating master views
+- Combining multiple related tables
+
+### 🔹 Conditional Logic
+- CASE statements
+- Custom calculated columns
+
+### 🔹 Date Functions
+- GETDATE()
+- YEAR()
+- Vehicle age calculations
+
+### 🔹 Advanced SQL Concepts
+- EXISTS
+- TOP
+- Random ordering using NEWID()
+- Percentage calculations
+- Data classification
+
+### 🔹 Self Join Exercises
+- Employee / Manager relationships
+- Hierarchical data queries
 
 ---
 
-### 2. Employees with or without Managers
+## 🗂 Problems Included
 
-Retrieve all employees, including those without managers.
-
-✔ Uses `LEFT JOIN`
-✔ Displays `NULL` when no manager exists
-
----
-
-### 3. Replace Missing Managers
-
-If an employee has no manager, assign the employee as their own manager.
-
-✔ Uses `CASE WHEN`
-✔ Handles `NULL` values elegantly
+| Section | Topics |
+|----------|---------|
+| 1 | Create Vehicle Master View |
+| 2-7 | Vehicle Statistics & Percentages |
+| 8-19 | Make, Fuel Type & Drive Type Analysis |
+| 20-30 | NULL Handling & CASE Statements |
+| 31-42 | Vehicle Age & Engine Analysis |
+| 43-50 | Manufacturers & Model Statistics |
+| 51-54 | Employee Manager Relationships |
 
 ---
 
-### 4. Employees Managed by Mohammed
+## 🎯 Skills Practiced
 
-Retrieve all employees whose direct manager is **Mohammed**.
+✔ Database Querying
 
-✔ Filtering with `WHERE`
-✔ Combines Self Join with conditions
+✔ Data Analysis with SQL
 
----
+✔ Reporting Queries
 
-## SQL Concepts Covered
+✔ Relational Database Design
 
-* Self Join
-* INNER JOIN
-* LEFT JOIN
-* CASE Statements
-* Table Aliasing
-* Filtering Data
-* Handling NULL Values
+✔ Aggregate Functions
+
+✔ Performance-Friendly Filtering
+
+✔ Business-Oriented SQL Questions
 
 ---
 
-## Database Structure
+## 🏗 Database Tables Used
 
-```sql id="x8r4p1"
-Employees
----------
-EmployeeID   INT
-Name         VARCHAR
-Salary       DECIMAL
-ManagerID    INT
+- VehicleDetails
+- Makes
+- MakeModels
+- SubModels
+- Bodies
+- DriveTypes
+- FuelTypes
+- Employees
+
+---
+
+## 🚀 Sample Query
+
+```sql
+SELECT Makes.Make,
+       COUNT(*) AS NumberOfVehicles
+FROM VehicleDetails
+JOIN Makes
+ON VehicleDetails.MakeID = Makes.MakeID
+GROUP BY Makes.Make
+ORDER BY NumberOfVehicles DESC;
 ```
 
-### Relationship:
+---
 
-* `EmployeeID` → Primary Key
-* `ManagerID` → Foreign Key referencing `EmployeeID`
+## 📈 What I Learned
 
-This creates a hierarchical structure inside the same table.
+Through solving these exercises, I practiced:
+
+- Writing complex SQL queries
+- Working with relational databases
+- Building reports using aggregate functions
+- Creating reusable SQL Views
+- Using joins efficiently
+- Solving real-world database problems
 
 ---
 
-## Why This Project?
+## 🛠 SQL Server Features Used
 
-Understanding Self Joins is essential for:
-
-* Organization charts
-* Category trees
-* Parent-child relationships
-* Recursive data modeling
-
-These exercises build strong SQL foundations for real-world systems.
+- Views
+- Joins
+- Subqueries
+- Aggregate Functions
+- CASE Expressions
+- EXISTS
+- GROUP BY
+- HAVING
+- ORDER BY
+- TOP
+- NEWID()
 
 ---
 
+## ⭐ Repository Goal
+
+This repository serves as a personal SQL practice collection and a reference for anyone learning SQL Server through hands-on exercises.
+
+If you find it useful, feel free to ⭐ the repository.
+
+---
+
+SQL Learning Journey 🚀
 ## Author
 
 👨‍💻 **Eslam Elmasry**
